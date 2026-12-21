@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Путь к себе — спокойное пространство для самопознания: разговоры с Проводником, практики и личные заметки."
+    />
+    <meta name="theme-color" content="#F4EEE4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Путь к себе" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Путь к себе</title>
+    <!-- Official Telegram Mini App SDK (version query from the Telegram docs).
+         Keep it before any other scripts. -->
+    <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+    <script>
+      // Apply the saved theme before the first paint to avoid a flash.
+      // Light is always the default.
+      (function () {
+        try {
+          if (localStorage.getItem("pathself:theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (_) {
+          // Storage can be unavailable inside a restricted WebView.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
